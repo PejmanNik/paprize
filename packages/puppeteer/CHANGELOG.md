@@ -1,5 +1,11 @@
 # @paprize/puppeteer
 
+## 0.4.6
+
+### Patch Changes
+
+- 8ddf04c: Update `serve-handler` to 6.1.8.
+
 ## 0.4.5
 
 ### Patch Changes
