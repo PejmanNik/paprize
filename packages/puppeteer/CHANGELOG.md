@@ -1,5 +1,13 @@
 # @paprize/puppeteer
 
+## 0.4.5
+
+### Patch Changes
+
+- Updated dependencies [76d79fd]
+- Updated dependencies [76d79fd]
+    - @paprize/core@0.4.3
+
 ## 0.4.4
 
 ### Patch Changes

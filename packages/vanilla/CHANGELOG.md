@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.3
+
+### Patch Changes
+
+- Updated dependencies [76d79fd]
+- Updated dependencies [76d79fd]
+    - @paprize/core@0.4.3
+
 ## 0.4.2
 
 ### Patch Changes
