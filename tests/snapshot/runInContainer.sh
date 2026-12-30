@@ -4,7 +4,7 @@ echo "node_modules" > ../../.containerignore
 
 podman build -t paprize-snapshot-runner -f - ../../ <<'EOF'
 
-FROM mcr.microsoft.com/playwright:v1.56.1-jammy
+FROM mcr.microsoft.com/playwright:v1.66.1-jammy
 WORKDIR /tests
 
 COPY . .
