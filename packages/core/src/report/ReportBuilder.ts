@@ -126,7 +126,7 @@ export class ReportBuilder {
         });
 
         this._injectStyle(
-            reportStyles.sectionPageMedia(options.id, options.size)
+            reportStyles.sectionPageMedia(options.id, context.options.size)
         );
 
         await this._monitor.dispatch('sectionCreated', context);

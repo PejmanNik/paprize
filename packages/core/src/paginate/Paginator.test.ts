@@ -279,6 +279,21 @@ describe('Paginator', () => {
         expect(mockPageManager.leaveElement).toHaveBeenCalledTimes(2);
     });
 
+    it('should leave the traversed parents when skipping a node', () => {
+        const node = { type: PageNodeType.Element } as PageElement;
+
+        mockDomState.currentNode = node;
+        mockDomState.completed = true;
+        vi.mocked(paginateElementAcrossPages).mockReturnValue(SplitResult.None);
+        mockDomState.goToNextSiblingOrParentSibling.mockReturnValue({
+            parentsTraversed: 2,
+        });
+
+        Paginator.paginate(root, pageSize, config);
+
+        expect(mockPageManager.leaveElement).toHaveBeenCalledTimes(2);
+    });
+
     it('should call afterVisitNode plugin hook after each node visit', () => {
         const afterVisitNode = vi.fn();
         config.plugins = [
