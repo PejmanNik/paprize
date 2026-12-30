@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.3
+
+### Patch Changes
+
+- 76d79fd: Use the swapped page size when printing `landscape` sections. The `@page` rule kept the portrait size, so landscape pages came out portrait in the PDF and could shrink the other pages.
+- 76d79fd: Keep content in the right parent after skipping a node that is too big for a page. When the skipped node was the last child, the content after it was placed inside the skipped node's parent.
+
 ## 0.4.2
 
 ### Patch Changes
