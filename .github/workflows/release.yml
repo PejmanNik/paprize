@@ -36,11 +36,9 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Create and publish versions
-        uses: changesets/action@v1
+        uses: changesets/action@v2
         with:
-          commit: "chore: update versions"
-          title: "chore: update versions"
-          publish: pnpm run release
-          createGithubReleases: true
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          commit-message: "chore: update versions"
+          pr-title: "chore: update versions"
+          publish-script: pnpm run release
+          create-github-releases: true
