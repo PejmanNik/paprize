@@ -94,6 +94,23 @@ describe('ReportBuilder', () => {
         }
     );
 
+    it('tryAddSection should swap the print page size for landscape sections', async () => {
+        await rb.tryAddSection(
+            {
+                id: 'landscape',
+                size: { width: '148mm', height: '210mm' },
+                orientation: 'landscape',
+            },
+            components,
+            () => {}
+        );
+
+        const stylesheet = document.getElementById(globalStyleId)?.textContent;
+        expect(stylesheet).toContain(
+            '@page section-landscape{margin:0;size:210mm 148mm;width:210mm;height:148mm;'
+        );
+    });
+
     it('tryAddSection should return false if section id already exists', async () => {
         await rb.tryAddSection(options, components, () => {});
         const result = await rb.tryAddSection(options, components, () => {});

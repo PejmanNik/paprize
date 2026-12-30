@@ -147,12 +147,16 @@ export class Paginator {
         );
 
         DEV: markIgnoredNode(this._domState.currentNode);
-        this._domState.goToNextSiblingOrParentSibling();
+        this.goToNextSiblingOrParentSibling();
     }
 
     private handleFullNodePlaced(): void {
         logger.debug(logPrefix, 'node fully paginated');
 
+        this.goToNextSiblingOrParentSibling();
+    }
+
+    private goToNextSiblingOrParentSibling(): void {
         const { parentsTraversed } =
             this._domState.goToNextSiblingOrParentSibling();
         for (let i = 0; i < parentsTraversed; i++) {
